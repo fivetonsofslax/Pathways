@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── FONT IMPORTS ─────────────────────────────────────────── */
+/* Iosevka via CDN — covers Aile (body), Etoile (editorial), Mono */
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.0.0/index.css');
+
+/* DIN — you will need to self-host via /public/fonts/ */
+/* @font-face {
+  font-family: 'DIN';
+  src: url('/fonts/DIN-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DIN';
+  src: url('/fonts/DIN-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+} */
+
+/* ── CSS CUSTOM PROPERTIES ────────────────────────────────── */
+/* These are the fallback values — overridden at runtime      */
+/* by theme_tokens fetched from Supabase in layout.tsx        */
+:root {
+  --color-void:    #0A0A0A;
+  --color-paper:   #F5F5F0;
+  --color-signal:  #C8FF00;
+  --color-ember:   #FF4D1C;
+  --color-smoke:   #6B6B6B;
+  --color-depth:   #1A1A2E;
+
+  --font-display:   "DIN", "Arial Narrow", sans-serif;
+  --font-body:      "Iosevka Aile", "Iosevka", monospace;
+  --font-editorial: "Iosevka Etoile", "Iosevka", monospace;
+  --font-mono:      "Iosevka", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+/* ── BASE RESETS ──────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── ADMIN SURFACE ────────────────────────────────────────── */
+.surface-admin {
+  background-color: var(--color-void);
+  color: var(--color-paper);
+}
+
+/* ── PUBLIC SURFACE ───────────────────────────────────────── */
+.surface-public {
+  background-color: var(--color-paper);
+  color: var(--color-void);
+}
+
+/* ── PATHWAY SURFACE ──────────────────────────────────────── */
+.surface-pathway {
+  background-color: var(--color-depth);
+  color: var(--color-paper);
+}
+
+/* ── AI SUGGESTION PANEL ──────────────────────────────────── */
+.ai-suggestion {
+  border: 1px solid var(--color-signal);
+  background: color-mix(in srgb, var(--color-signal) 8%, transparent);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+/* ── SIGNAL ACCENT ────────────────────────────────────────── */
+.text-signal    { color: var(--color-signal); }
+.bg-signal      { background-color: var(--color-signal); }
+.border-signal  { border-color: var(--color-signal); }
+
+/* ── ADMIN CARD ───────────────────────────────────────────── */
+.admin-card {
+  background:   #141414;
+  border:       1px solid #2A2A2A;
+  border-radius: var(--radius-lg);
+}
+
+/* ── FOCUS RING ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
